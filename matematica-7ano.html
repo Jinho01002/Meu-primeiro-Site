@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matemática 7.º ano: Desafios</title>
+<meta name="claude:search" content="Aplicação de exercícios interativos de Matemática do 7.º ano, com os temas das Aprendizagens Essenciais: números racionais, potências, sequências, equações, funções, geometria, áreas, isometrias e dados. O aluno escolhe um tema, responde, ganha pontos, sobe de nível e gera um relatório para o professor. Visual de caderno quadriculado.">
+<style>
+:root{--bg:#f3f7fc;--grid:#d6e2f3;--card:#fff;--tx:#14213d;--mu:#55627a;--pr:#2250d8;--pt:#fff;--ac:#ffd23f;--ok:#15803d;--ko:#b91c1c;--bd:#14213d;--okb:#dcfce7;--kob:#fee2e2;--sh:#14213d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1729;--grid:#1c2742;--card:#17213a;--tx:#eef2fb;--mu:#a3afc7;--pr:#6d8bff;--pt:#0f1729;--ok:#4ade80;--ko:#f87171;--bd:#8fa0c4;--okb:#12301d;--kob:#3a1a1a;--sh:#000}}
+:root[data-theme="dark"]{--bg:#0f1729;--grid:#1c2742;--card:#17213a;--tx:#eef2fb;--mu:#a3afc7;--pr:#6d8bff;--pt:#0f1729;--ok:#4ade80;--ko:#f87171;--bd:#8fa0c4;--okb:#12301d;--kob:#3a1a1a;--sh:#000}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:12px;box-shadow:4px 4px 0 var(--sh);padding:20px;margin-bottom:18px}
+h1{font-size:1.6rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.25rem;line-height:1.35;margin:8px 0 14px}
+.mu{color:var(--mu)}
+label{font-weight:700}
+input,textarea{width:100%;padding:12px;border:2px solid var(--bd);border-radius:10px;font:inherit;background:var(--bg);color:var(--tx);margin:8px 0}
+textarea{resize:none}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+.btn{width:100%;margin-top:8px;padding:12px 18px;background:var(--pr);color:var(--pt);border:2px solid var(--bd);border-radius:10px;font-weight:700}
+.btn.alt{background:var(--card);color:var(--tx)}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:2px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)}
+.opt:hover:not(:disabled){background:var(--ac);color:#14213d}
+.opt.ok{border-color:var(--ok);background:var(--okb);color:var(--tx)}
+.opt.ko{border-color:var(--ko);background:var(--kob);color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.th{display:flex;flex-direction:column;gap:2px;text-align:left;padding:14px;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);box-shadow:3px 3px 0 var(--sh)}
+.th span{font-size:1.7rem;line-height:1.2}
+.th small{color:var(--mu)}
+.th.full{background:var(--okb)}
+.pts{display:inline-block;background:var(--ac);color:#14213d;font-weight:700;padding:2px 10px;border-radius:6px}
+.bar{height:10px;background:var(--grid);border:2px solid var(--bd);border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--pr)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.lk{background:none;border:0;color:var(--pr);font-weight:700;padding:6px 0}
+.fb{padding:12px;border-radius:10px;margin-top:12px;border:2px solid var(--bd)}
+.fb.ok{background:var(--okb)}.fb.ko{background:var(--kob)}
+.fb p{margin:4px 0 0}
+.learn ul{padding-left:20px;margin:8px 0 14px}
+.learn li{margin:6px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const Q=[
+['nr','Qual é o maior: −3/4 ou −2/3?',['−2/3','−3/4','São iguais','Não se podem comparar'],'−2/3 ≈ −0,67 e −3/4 = −0,75. Nos negativos, o maior é o que está mais perto de zero.'],
+['nr','Calcula: −5 + 8 − 6','-3','−5 + 8 = 3 e 3 − 6 = −3.'],
+['nr','Calcula 1/2 + 1/3. Responde em fração, por exemplo 5/6.','5/6','Denominador comum 6: 3/6 + 2/6 = 5/6.'],
+['nr','Calcula (−2) × (−3/4). Responde em fração ou em decimal.','3/2','Menos × menos = mais. 2 × 3/4 = 6/4 = 3/2.'],
+['nr','Qual é a fração irredutível igual a 0,75?',['3/4','75/10','7/5','1/75'],'0,75 = 75/100 = 3/4, dividindo numerador e denominador por 25.'],
+['pot','Calcula 2⁵.','32','2 × 2 × 2 × 2 × 2 = 32.'],
+['pot','Calcula (−2)³.','-8','Com expoente ímpar, a potência de base negativa é negativa: −8.'],
+['pot','Calcula 5³ : 5.','25','Mesma base: subtraem-se os expoentes. 5³ : 5¹ = 5² = 25.'],
+['pot','2³ × 2⁴ é igual a:',['2⁷','2¹²','4⁷','4¹²'],'Mesma base: somam-se os expoentes. 3 + 4 = 7.'],
+['pot','Calcula (2³)².','64','Potência de potência: multiplicam-se os expoentes. 2⁶ = 64.'],
+['seq','Qual é o próximo termo: 3, 7, 11, 15, …?','19','Cada termo é o anterior mais 4.'],
+['seq','Uma sequência tem termo geral 2n + 1. Qual é o 10.º termo?','21','2 × 10 + 1 = 21.'],
+['seq','Qual é o termo geral de 5, 10, 15, 20, …?',['5n','n + 5','5 + n²','10n'],'Os termos são os múltiplos de 5, ou seja, 5 × n.'],
+['seq','Qual é o próximo termo: 1, 4, 9, 16, …?','25','São os quadrados perfeitos: 5² = 25.'],
+['seq','Na sequência de termo geral 3n − 2, qual é a ordem n do termo 28?','10','3n − 2 = 28 ⇔ 3n = 30 ⇔ n = 10.'],
+['eq','Resolve 2x + 6 = 14. Quanto vale x?','4','2x = 8, logo x = 4.'],
+['eq','Resolve 3x − 5 = x + 7. Quanto vale x?','6','3x − x = 7 + 5 ⇔ 2x = 12 ⇔ x = 6.'],
+['eq','Resolve x/2 + 1 = 5. Quanto vale x?','8','x/2 = 4, logo x = 8.'],
+['eq','Resolve 5(x − 1) = 20. Quanto vale x?','5','x − 1 = 4, logo x = 5.'],
+['eq','A equação x + 3 = x + 5 é:',['Impossível','Possível determinada','Possível indeterminada','Tem solução x = 2'],'Ao simplificar fica 3 = 5, que é falso. Não tem solução.'],
+['fun','Seja f(x) = 3x − 1. Quanto é f(2)?','5','3 × 2 − 1 = 5.'],
+['fun','3 kg de maçãs custam 4,50 €. Quanto custam 5 kg, em euros?','7.5','Preço de 1 kg: 4,5 : 3 = 1,5. Então 5 × 1,5 = 7,5.'],
+['fun','Qual é a constante de proporcionalidade em y = 4x?',['4','x','1/4','0'],'Em y = kx, a constante é k. Aqui k = 4.'],
+['fun','O gráfico de uma relação de proporcionalidade direta é:',['Uma reta que passa na origem','Uma reta que não passa na origem','Uma parábola','Uma curva que nunca toca nos eixos'],'y = kx representa uma reta que passa no ponto (0, 0).'],
+['fun','Seja f(x) = 2x + 3. Para que valor de x se tem f(x) = 11?','4','2x + 3 = 11 ⇔ 2x = 8 ⇔ x = 4.'],
+['ger','Qual é a soma das amplitudes dos ângulos internos de um triângulo?',['180°','90°','360°','270°'],'Em qualquer triângulo a soma é 180°.'],
+['ger','Um triângulo tem ângulos de 50° e 60°. Quantos graus tem o terceiro?','70','180 − 50 − 60 = 70.'],
+['ger','Quantos graus soma a amplitude dos ângulos internos de um quadrilátero?','360','Divide-se em 2 triângulos: 2 × 180 = 360.'],
+['ger','Com que medidas, em cm, é possível construir um triângulo?',['5, 5 e 9','3, 4 e 8','2, 2 e 5','1, 2 e 4'],'Cada lado tem de ser menor do que a soma dos outros dois: 5 + 5 > 9.'],
+['ger','Duas retas paralelas são cortadas por uma secante. Os ângulos alternos internos são:',['Iguais','Suplementares','Complementares','Sempre retos'],'Entre retas paralelas, os ângulos alternos internos têm a mesma amplitude.'],
+['med','Qual é a área de um retângulo com 8 cm por 5 cm, em cm²?','40','8 × 5 = 40.'],
+['med','Qual é a área de um triângulo com base 10 cm e altura 6 cm, em cm²?','30','(10 × 6) : 2 = 30.'],
+['med','Qual é a área de um trapézio com bases 8 cm e 4 cm e altura 5 cm, em cm²?','30','(8 + 4) × 5 : 2 = 30.'],
+['med','Qual é o perímetro de um quadrado com 7 cm de lado, em cm?','28','4 × 7 = 28.'],
+['med','Qual é a área de um paralelogramo com base 9 cm e altura 4 cm, em cm²?','36','Base × altura = 9 × 4 = 36.'],
+['iso','Qual é a imagem do ponto (2, 3) por reflexão no eixo Ox?',['(2, −3)','(−2, 3)','(−2, −3)','(3, 2)'],'Na reflexão no eixo Ox só muda o sinal da ordenada.'],
+['iso','Qual é a imagem do ponto (1, 1) pela translação de vetor (3, −1)?',['(4, 0)','(−2, 2)','(3, −1)','(4, 2)'],'(1 + 3, 1 − 1) = (4, 0).'],
+['iso','Qual é a imagem de (2, 3) pela rotação de 180° em torno da origem?',['(−2, −3)','(2, −3)','(−2, 3)','(3, 2)'],'Uma rotação de 180° em torno da origem troca o sinal das duas coordenadas.'],
+['iso','Uma isometria conserva:',['Distâncias e amplitudes de ângulos','Apenas a cor','Apenas a posição','Apenas a orientação'],'As isometrias transformam uma figura noutra geometricamente igual.'],
+['dad','Calcula a média de 4, 6, 8, 10 e 12.','8','Soma = 40 e 40 : 5 = 8.'],
+['dad','Qual é a moda de 2, 3, 3, 5, 7, 3, 9?','3','O valor que mais se repete é o 3.'],
+['dad','Qual é a mediana de 3, 9, 1, 5, 7?','5','Ordenados: 1, 3, 5, 7, 9. O valor central é 5.'],
+['dad','Qual é a amplitude de 4, 10, 7, 2?','8','Máximo − mínimo = 10 − 2 = 8.'],
+['dad','Qual é a mediana de 2, 4, 6, 8?','5','Com número par de dados, é a média dos dois centrais: (4 + 6) : 2 = 5.'],
+['nr','Calcula −3/5 + 1/2. Responde em fração.','-1/10','Denominador comum 10: −6/10 + 5/10 = −1/10.'],
+['nr','Calcula (−12) : (−4).','3','Dividir dois negativos dá positivo: 12 : 4 = 3.'],
+['nr','Qual é o simétrico de −7/3?',['7/3','−3/7','3/7','−7/3'],'O simétrico tem o mesmo valor absoluto e sinal contrário.'],
+['nr','Ordena do menor para o maior: 0,5; −1; 1/4.',['−1; 1/4; 0,5','−1; 0,5; 1/4','1/4; 0,5; −1','0,5; 1/4; −1'],'−1 é negativo e 1/4 = 0,25, que é menor do que 0,5.'],
+['nr','Escreve 3/8 em dízima.','0.375','3 : 8 = 0,375.'],
+['pot','Calcula 10³.','1000','10 × 10 × 10 = 1000.'],
+['pot','Calcula −3². Atenção: a base é 3.','-9','O sinal fica de fora: −(3 × 3) = −9.'],
+['pot','Escreve 6⁵ : 6² como uma só potência.',['6³','6⁷','6¹⁰','1³'],'Mesma base: subtraem-se os expoentes. 5 − 2 = 3.'],
+['pot','Calcula 2² × 5².','100','Mesmo expoente: multiplicam-se as bases. (2 × 5)² = 10² = 100.'],
+['pot','Calcula (−1)¹⁰¹.','-1','Base −1 com expoente ímpar dá −1.'],
+['seq','Qual é o 6.º termo da sequência 2, 5, 8, 11, …?','17','Soma-se 3 de cada vez: 14 e depois 17.'],
+['seq','Qual é o termo geral de 4, 7, 10, 13, …?',['3n + 1','4n','n + 3','3n − 1'],'A razão é 3 e 3 × 1 + 1 = 4, o primeiro termo.'],
+['seq','Na sequência de termo geral n² − 1, qual é o 5.º termo?','24','5² − 1 = 25 − 1 = 24.'],
+['seq','O número 50 é termo da sequência de termo geral 4n − 2?',['Sim, é o 13.º termo','Sim, é o 12.º termo','Não','Sim, é o 14.º termo'],'4n − 2 = 50 ⇔ 4n = 52 ⇔ n = 13.'],
+['seq','Qual é o próximo termo: 2, 4, 8, 16, …?','32','Cada termo é o dobro do anterior.'],
+['eq','Resolve x − 7 = −2. Quanto vale x?','5','x = −2 + 7 = 5.'],
+['eq','Resolve 4x = 18. Responde em fração ou decimal.','9/2','x = 18/4 = 9/2 = 4,5.'],
+['eq','Resolve 2(x + 3) = x + 10. Quanto vale x?','4','2x + 6 = x + 10 ⇔ x = 4.'],
+['eq','Resolve (x + 1)/3 = 4. Quanto vale x?','11','x + 1 = 12, logo x = 11.'],
+['eq','A soma de um número com o seu dobro é 27. Qual é o número?','9','x + 2x = 27 ⇔ 3x = 27 ⇔ x = 9.'],
+['fun','Seja g(x) = −x + 4. Quanto é g(3)?','1','−3 + 4 = 1.'],
+['fun','Numa função, x = 1, 2, 3 corresponde a y = 5, 10, 15. Qual é a expressão?',['y = 5x','y = x + 4','y = 5 + x','y = 15x'],'O valor de y é sempre 5 vezes o de x.'],
+['fun','O ponto (2, 6) pertence ao gráfico de f(x) = 3x?',['Sim','Não','Só se x = 0','Não é possível saber'],'f(2) = 3 × 2 = 6, logo o ponto pertence ao gráfico.'],
+['fun','Um carro percorre 90 km em 1,5 h a velocidade constante. Quantos km percorre em 4 h?','240','90 : 1,5 = 60 km por hora. 4 × 60 = 240.'],
+['fun','Qual é o contradomínio de f definida em {1, 2, 3} por f(x) = x + 1?',['{2, 3, 4}','{1, 2, 3}','{0, 1, 2}','{1, 2, 3, 4}'],'f(1) = 2, f(2) = 3 e f(3) = 4.'],
+['ger','Dois ângulos são complementares e um mede 35°. Quantos graus mede o outro?','55','Complementares somam 90°: 90 − 35 = 55.'],
+['ger','Dois ângulos são suplementares e um mede 110°. Quantos graus mede o outro?','70','Suplementares somam 180°: 180 − 110 = 70.'],
+['ger','Um triângulo com os três lados diferentes chama-se:',['Escaleno','Isósceles','Equilátero','Retângulo'],'Escaleno é o triângulo com três lados de medidas diferentes.'],
+['ger','Um quadrilátero com dois pares de lados paralelos é um:',['Paralelogramo','Papagaio','Pentágono','Triângulo'],'Se os dois pares de lados opostos são paralelos, é um paralelogramo.'],
+['ger','Num triângulo isósceles, um ângulo da base mede 70°. Quantos graus mede o ângulo do vértice?','40','Os ângulos da base são iguais: 180 − 70 − 70 = 40.'],
+['med','Qual é o perímetro de um retângulo com 6 cm por 4 cm, em cm?','20','2 × (6 + 4) = 20.'],
+['med','Qual é a área de um quadrado com 9 cm de lado, em cm²?','81','9 × 9 = 81.'],
+['med','Qual é a área de um losango com diagonais de 10 cm e 6 cm, em cm²?','30','(D × d) : 2 = (10 × 6) : 2 = 30.'],
+['med','Quantos cm² tem 1 m²?',['10 000','100','1 000','1 000 000'],'1 m = 100 cm, logo 1 m² = 100 × 100 = 10 000 cm².'],
+['med','Um triângulo tem 24 cm² de área e 8 cm de base. Qual é a altura, em cm?','6','(8 × h) : 2 = 24 ⇔ 4h = 24 ⇔ h = 6.'],
+['iso','Qual é a imagem do ponto (−1, 4) por reflexão no eixo Oy?',['(1, 4)','(−1, −4)','(1, −4)','(4, −1)'],'Na reflexão no eixo Oy só muda o sinal da abcissa.'],
+['iso','Qual é a imagem do ponto (3, −2) pela translação de vetor (−1, 5)?',['(2, 3)','(4, −7)','(2, −7)','(−3, 2)'],'(3 − 1, −2 + 5) = (2, 3).'],
+['iso','Qual é a imagem de (4, 0) pela rotação de 90° no sentido anti-horário em torno da origem?',['(0, 4)','(0, −4)','(−4, 0)','(4, 4)'],'Nesta rotação, (x, y) passa a (−y, x). Aqui fica (0, 4).'],
+['iso','Que isometria inverte o sentido dos vértices de uma figura, como num espelho?',['Reflexão','Translação','Rotação','Nenhuma'],'A reflexão inverte o sentido; a translação e a rotação mantêm-no.'],
+['iso','Um triângulo tem 12 cm de perímetro. Qual é, em cm, o perímetro da sua imagem por uma translação?','12','A translação é uma isometria e conserva os comprimentos.'],
+['iso','Quantos eixos de simetria tem um retângulo que não é quadrado?','2','Tem um eixo vertical e um horizontal, ambos pelos pontos médios dos lados.'],
+['dad','Calcula a média de 3, 5, 7 e 9.','6','24 : 4 = 6.'],
+['dad','As notas de um teste foram 2, 3, 3, 4, 5, 5, 5. Qual é a moda?','5','O 5 aparece 3 vezes, mais do que qualquer outro valor.'],
+['dad','Quantos alunos tem a turma se as frequências absolutas são 5, 8, 7 e 5?','25','5 + 8 + 7 + 5 = 25.'],
+['dad','Um aluno teve 12 e 16 valores nos dois primeiros testes. Que nota precisa no terceiro para a média ser 15?','17','A soma tem de ser 45. 45 − 12 − 16 = 17.'],
+['dad','Numa turma de 20 alunos, 5 vão a pé para a escola. Qual é a frequência relativa, em percentagem?','25','5 : 20 = 0,25 = 25%.']
+];
+const T={nr:['Números racionais','🔢'],pot:['Potências','⚡'],seq:['Sequências','🧩'],eq:['Equações','⚖️'],fun:['Funções','📈'],ger:['Ângulos e triângulos','📐'],med:['Áreas e perímetros','📏'],iso:['Isometrias','🔄'],dad:['Dados e estatística','📊']};
+const L=[[0,'Aprendiz'],[150,'Explorador'],[300,'Calculista'],[450,'Matemático'],[600,'Mestre'],[800,'Lenda']];
+const app=document.getElementById('app');
+let S={name:'',done:{},pts:0},cur=null;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ld=()=>{try{return JSON.parse(localStorage.getItem('m7')||'{}')}catch(e){return{}}};
+const sv=()=>{try{const d=ld();d[S.name]=S;d._=S.name;localStorage.setItem('m7',JSON.stringify(d))}catch(e){}};
+const ix=k=>Q.map((q,j)=>j).filter(j=>Q[j][0]==k);
+const shuf=a=>a.sort(()=>Math.random()-.5);
+const num=s=>{s=String(s).replace(/\s/g,'').replace(/,/g,'.').replace(/−/g,'-');if(s.includes('/')){const p=s.split('/');return p[0]/p[1]}return s===''?NaN:+s};
+const lvl=()=>{let i=0;L.forEach((l,k)=>{if(S.pts>=l[0])i=k});return i};
+function home(){
+ if(!S.name){
+  app.innerHTML='<section class="card"><h1>Matemática 7.º ano</h1><p class="mu">Resolve desafios, ganha pontos e sobe de nível ao longo do ano.</p><label for="nm">O teu nome</label><input id="nm" maxlength="30" autocomplete="off"><button class="btn" onclick="login()">Entrar</button></section>';
+  const n=document.getElementById('nm');n.onkeydown=e=>{if(e.key=='Enter')login()};return}
+ const i=lvl(),n=L[i+1],p=n?Math.round((S.pts-L[i][0])/(n[0]-L[i][0])*100):100;
+ let g='';
+ for(const k in T){const ids=ix(k),d=ids.filter(j=>S.done[j]).length;g+=`<button class="th${d==ids.length?' full':''}" onclick="learn('${k}')"><span>${T[k][1]}</span><b>${T[k][0]}</b><small>${d} de ${ids.length} conseguidas</small></button>`}
+ app.innerHTML=`<section class="card"><h1>Olá, ${esc(S.name)}</h1><p>Nível <b>${L[i][1]}</b> <span class="pts">${S.pts} pontos</span></p><div class="bar"><i style="width:${p}%"></i></div><small class="mu">${n?`Faltam ${n[0]-S.pts} pontos para ${n[1]}.`:'Chegaste ao nível máximo!'}</small><button class="btn" onclick="go('mix')">Treino misto de 10 perguntas</button></section><div class="grid">${g}</div><div class="row"><button class="btn alt" onclick="rep()">Relatório</button><button class="btn alt" onclick="S={name:'',done:{},pts:0};home()">Mudar de aluno</button></div><div id="rp"></div>`;
+}
+function login(){const n=document.getElementById('nm').value.trim();if(!n)return;const d=ld();S=d[n]||{name:n,done:{},pts:0};sv();home()}
+const E={
+nr:'<p>Os <b>números racionais</b> escrevem-se como fração, dízima finita ou dízima infinita periódica.</p><ul><li>Para comparar, pensa na reta numérica: o que está mais à direita é o maior.</li><li>Soma e subtração de frações: reduz ao mesmo denominador.</li><li>Multiplicação: multiplicam-se numeradores e denominadores. Sinais iguais dão +, sinais diferentes dão −.</li><li>Divisão: multiplica-se pelo inverso.</li></ul>',
+pot:'<p>Uma <b>potência</b> aⁿ é um produto de n fatores iguais à base: a × a × … × a.</p><ul><li>Mesma base, multiplicação: somam-se os expoentes. aᵐ × aⁿ = aᵐ⁺ⁿ.</li><li>Mesma base, divisão: subtraem-se os expoentes.</li><li>Potência de potência: multiplicam-se os expoentes.</li><li>Base negativa: expoente par dá +, expoente ímpar dá −.</li></ul>',
+seq:'<p>Uma <b>sequência</b> é uma lista ordenada de termos. O <b>termo geral</b> é a expressão que dá o termo de ordem n.</p><ul><li>Se somas sempre o mesmo valor (a razão r), o termo geral tem a forma r × n + b.</li><li>Para o termo de ordem 10, substitui n por 10.</li><li>Para descobrir a ordem de um termo, resolve a equação: termo geral = valor.</li></ul>',
+eq:'<p>Uma <b>equação do 1.º grau</b> resolve-se isolando a incógnita, fazendo a mesma operação nos dois membros.</p><ul><li>Elimina parênteses com a propriedade distributiva.</li><li>Passa os termos com x para um membro e os números para o outro, trocando-lhes o sinal.</li><li>Se ficar 0 = 0, a equação é possível indeterminada. Se ficar 3 = 5, é impossível.</li></ul>',
+fun:'<p>Uma <b>função</b> associa a cada valor de x um único valor y = f(x).</p><ul><li>Para calcular f(2), substitui x por 2.</li><li>Há <b>proporcionalidade direta</b> quando y = kx. O k é a constante de proporcionalidade.</li><li>O gráfico de y = kx é uma reta que passa na origem.</li><li>O contradomínio é o conjunto dos valores que y toma.</li></ul>',
+ger:'<p>A soma dos ângulos internos é <b>180°</b> num triângulo e <b>360°</b> num quadrilátero.</p><ul><li>Ângulos complementares somam 90° e suplementares somam 180°.</li><li>Desigualdade triangular: cada lado é menor do que a soma dos outros dois.</li><li>Isósceles tem 2 lados e 2 ângulos iguais. Escaleno tem os três lados diferentes.</li><li>Entre retas paralelas, os ângulos alternos internos são iguais.</li></ul>',
+med:'<ul><li>Retângulo e paralelogramo: A = base × altura. Quadrado: A = lado × lado.</li><li>Triângulo: A = (base × altura) : 2.</li><li>Trapézio: A = (B + b) × h : 2.</li><li>Losango: A = (D × d) : 2.</li><li>Perímetro: soma dos comprimentos dos lados.</li><li>1 m² = 10 000 cm².</li></ul>',
+iso:'<p>As <b>isometrias</b> conservam distâncias e amplitudes de ângulos.</p><ul><li>Reflexão no eixo Ox: (x, y) passa a (x, −y). No eixo Oy: (−x, y).</li><li>Translação de vetor (a, b): (x, y) passa a (x + a, y + b).</li><li>Rotação de 180° em torno da origem: (x, y) passa a (−x, −y).</li><li>Rotação de 90° no sentido anti-horário: (x, y) passa a (−y, x).</li></ul>',
+dad:'<ul><li><b>Média</b>: soma dos valores a dividir pelo número de valores.</li><li><b>Moda</b>: o valor que mais se repete.</li><li><b>Mediana</b>: o valor central dos dados ordenados. Se forem em número par, é a média dos dois centrais.</li><li><b>Amplitude</b>: máximo menos mínimo.</li><li>Frequência relativa = frequência absoluta : total.</li></ul>'};
+function learn(k){app.innerHTML=`<div class="top"><button class="lk" onclick="home()">Voltar aos temas</button><span class="pts">${S.pts} pontos</span></div><section class="card learn"><h1>${T[k][1]} ${T[k][0]}</h1><h2>O que precisas de saber</h2>${E[k]}<button class="btn" onclick="go('${k}')">Começar os exercícios</button></section>`}
+function go(k){let l=k=='mix'?shuf(Q.map((q,j)=>j)).slice(0,10):shuf(ix(k));cur={list:l,i:0,st:0,right:0,start:S.pts};show()}
+function show(){
+ const c=cur;if(c.i>=c.list.length)return end();
+ const id=c.list[c.i],q=Q[id],mc=Array.isArray(q[2]);c.id=id;c.ans=false;let b;
+ if(mc){c.o=shuf(q[2].map((t,k)=>[t,k]));b=c.o.map((o,k)=>`<button class="opt" onclick="pick(${k})">${o[0]}</button>`).join('')}
+ else b='<input id="in" autocomplete="off" aria-label="Resposta" placeholder="A tua resposta"><button class="btn" onclick="pick()">Verificar</button>';
+ app.innerHTML=`<div class="top"><button class="lk" onclick="home()">Voltar aos temas</button><span class="pts">${S.pts} pontos</span></div><div class="bar"><i style="width:${c.i/c.list.length*100}%"></i></div><section class="card"><small class="mu">${T[q[0]][1]} ${T[q[0]][0]}, pergunta ${c.i+1} de ${c.list.length}</small><h2>${q[1]}</h2><div id="ch">${b}</div><div id="fb"></div></section>`;
+ const inp=document.getElementById('in');if(inp){inp.focus();inp.onkeydown=e=>{if(e.key=='Enter')pick()}}
+}
+function pick(k){
+ const c=cur;if(c.ans)return;const q=Q[c.id],mc=k!==undefined;let ok;
+ if(mc)ok=c.o[k][1]===0;
+ else{const v=document.getElementById('in').value;if(!v.trim())return;ok=Math.abs(num(v)-num(q[2]))<1e-9}
+ c.ans=true;let msg;
+ if(ok){c.right++;c.st++;
+  if(S.done[c.id])msg='Certo! Já tinhas ganho pontos nesta pergunta.';
+  else{const g=10+(c.st%3==0?5:0);S.done[c.id]=1;S.pts+=g;msg='Certo! +'+g+' pontos'+(g>10?', com bónus de 3 seguidas 🔥':'')}
+ }else{c.st=0;msg='Ainda não. Lê a explicação e tenta outra vez mais tarde.'}
+ sv();
+ if(mc)document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(c.o[j][1]===0)b.classList.add('ok');else if(j==k)b.classList.add('ko')});
+ else{document.getElementById('in').disabled=true;const vb=document.querySelector('#ch .btn');if(vb)vb.remove()}
+ document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}"><b>${msg}</b><p>${!ok&&!mc?'Resposta: '+q[2].replace('-','−')+'. ':''}${q[3]}</p></div><button class="btn" onclick="nx()">Seguinte</button>`;
+}
+function nx(){cur.i++;show()}
+function end(){app.innerHTML=`<section class="card"><h1>Terminaste! 🎉</h1><p>Acertaste ${cur.right} em ${cur.list.length} perguntas e ganhaste <span class="pts">${S.pts-cur.start} pontos</span>.</p><button class="btn" onclick="home()">Voltar aos temas</button></section>`}
+function rep(){
+ let t=`Aluno: ${S.name}\nPontos: ${S.pts} (${L[lvl()][1]})\n`;
+ for(const k in T){const ids=ix(k);t+=`${T[k][0]}: ${ids.filter(j=>S.done[j]).length} de ${ids.length}\n`}
+ document.getElementById('rp').innerHTML=`<section class="card"><label for="rt">Relatório para enviar ao professor</label><textarea id="rt" readonly rows="${Object.keys(T).length+3}">${esc(t)}</textarea><small class="mu">Toca no texto, seleciona tudo e copia.</small></section>`;
+}
+(function(){const d=ld();if(d._&&d[d._])S=d[d._];home()})();
+</script>
+</body>
+</html>
